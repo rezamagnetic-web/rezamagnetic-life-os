@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="REZAMAGNETIC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>REZAMAGNETIC LIFE OS</title>
+<style>
+:root{--bg:#0c191b;--panel:#142729;--panel2:#1a3433;--green:#38b58a;--gold:#d8b76a;--text:#f2f4ef;--muted:#a9bbb3;--line:#294442}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#102326,#0b1518 65%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{padding:22px 18px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#183b37,#14252a);box-shadow:0 12px 35px #0005}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px}.brand{font-size:25px;font-weight:800;letter-spacing:.3px;margin:5px 0}.sub{color:var(--muted);font-size:13px}
+.date{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;color:var(--muted);font-size:13px}
+h2{font-size:16px;margin:24px 2px 10px;color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.card h3{margin:0 0 7px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:12px}
+.wide{grid-column:1/-1}.quote{font-size:17px!important;color:var(--text)!important}
+.item{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.item:last-child{border:0}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;margin-top:3px;flex:none}
+input[type=text],textarea{width:100%;background:#0d1d1f;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);font:inherit;margin-top:8px}
+textarea{min-height:75px;resize:vertical}.muted{color:var(--muted);font-size:12px}
+button{border:1px solid #347e68;background:#1d5748;color:#fff;padding:10px 14px;border-radius:12px;font:inherit;font-size:13px;margin-top:9px}
+footer{text-align:center;color:#78918a;font-size:11px;margin-top:24px}
+@media(max-width:420px){.brand{font-size:21px}.grid{gap:8px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div class="eyebrow">YOUR PERSONAL OPERATING SYSTEM</div>
+<div class="brand">REZAMAGNETIC LIFE OS</div>
+<div class="sub">آرام، منظم، قدرتمند؛ هر روز یک قدم جلوتر.</div>
+<div class="date"><span id="today">امروز</span><span>نسخه ۱.۰ · داشبورد شخصی</span></div>
+</header>
+
+<h2>شروع روز</h2>
+<section class="grid">
+<div class="card">
+<h3>☀️ وضعیت هوا</h3>
+<p>اطلاعات دما را هنگام شروع روز از برنامه هواشناسی آیفون بررسی کن.</p>
+</div>
+<div class="card">
+<h3>🎧 شارژ ذهنی</h3>
+<p>چند دقیقه موسیقی انرژی‌بخش، تنفس آرام و شروع بدون عجله.</p>
+</div>
+<div class="card wide">
+<h3>جمله روز</h3>
+<p class="quote" id="quote">هر هفته، یک قدم به نسخه بهتر خودم نزدیک‌تر می‌شوم.</p>
+</div>
+</section>
+
+<h2>برنامه امروز</h2>
+<section class="card">
+<div class="item"><input type="checkbox"><span>۵:۰۰ — بیداری و شروع آرام روز</span></div>
+<div class="item"><input type="checkbox"><span>مرور سه اولویت اصلی امروز</span></div>
+<div class="item"><input type="checkbox"><span>رسیدگی به کارهای شغلی تا ظهر</span></div>
+<div class="item"><input type="checkbox"><span>۱۱:۰۰ — ورزش روزانه</span></div>
+<div class="item"><input type="checkbox"><span>مرور کوتاه اهداف و امور مالی</span></div>
+<div class="item"><input type="checkbox"><span>پایان روز — مرور عملکرد و آماده‌سازی فردا</span></div>
+</section>
+
+<h2>سه اولویت مهم</h2>
+<section class="card">
+<input type="text" placeholder="اولویت اول">
+<input type="text" placeholder="اولویت دوم">
+<input type="text" placeholder="اولویت سوم">
+<p class="muted">کمتر، اما مهم‌تر؛ امروز را با سه کار مؤثر جلو ببر.</p>
+</section>
+
+<h2>رشد و سرمایه</h2>
+<section class="grid">
+<div class="card"><h3>🧠 رشد فردی</h3><p>امروز چه چیزی یاد گرفتم؟</p><textarea placeholder="یک نکته کوتاه..."></textarea></div>
+<div class="card"><h3>💼 امور مالی</h3><p>ثبت تصمیم‌ها و نکات مهم مالی؛ بدون تصمیم عجولانه.</p><textarea placeholder="یادداشت مالی امروز..."></textarea></div>
+<div class="card wide"><h3>🎯 نگاه به آینده</h3><p>هدف بزرگ: ساختن سرمایه مناسب و سپس تأسیس شرکت ساختمانی مستقل.</p><textarea placeholder="قدم بعدی من..."></textarea></div>
+</section>
+
+<h2>پایان روز</h2>
+<section class="card">
+<p>امروز چه چیزی خوب پیش رفت؟</p><textarea placeholder="دستاورد امروز..."></textarea>
+<p>چه چیزی را فردا بهتر انجام می‌دهم؟</p><textarea placeholder="بدون سرزنش؛ فقط یک اصلاح کوچک..."></textarea>
+</section>
+
+<h2>گزارش هفتگی</h2>
+<section class="card">
+<p>مرور وظایف، ورزش، تمرکز و پیشرفت اهداف. موارد انجام‌نشده برای اصلاح‌اند، نه سرزنش.</p>
+<textarea placeholder="این هفته چه پیشرفتی داشتم؟"></textarea>
+<p class="muted">در پایان هفته، حداکثر سه اولویت عملی برای هفته بعد بنویس.</p>
+</section>
+
+<h2>میراث شخصی</h2>
+<section class="card">
+<p>پرسش این ماه: کدام تصمیم زندگی‌ات بیشترین تأثیر را بر آدمی که امروز هستی گذاشته است؟</p>
+<textarea placeholder="پاسخت را برای مرورهای بعدی در همین دستگاه نگه دار..."></textarea>
+</section>
+
+<h2>پاداش زندگی</h2>
+<section class="card">
+<p>بعد از انجام یک هدف مهم، یک تفریح کوچک یا تجربه تازه برای خودت در نظر بگیر.</p>
+<input type="text" placeholder="پاداش این هفته من...">
+</section>
+
+<footer>REZAMAGNETIC LIFE OS · اطلاعات این داشبورد در حافظه مرورگر همین دستگاه ذخیره می‌شود.</footer>
+</main>
+<script>
+document.getElementById('today').textContent = new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+const fields=[...document.querySelectorAll('input[type=text],textarea,input[type=checkbox]')];
+fields.forEach((el,i)=>{const key='rezamagnetic-life-os-'+i;try{const saved=localStorage.getItem(key);if(saved!==null){if(el.type==='checkbox')el.checked=saved==='true';else el.value=saved;}}catch(e){}el.addEventListener('input',()=>{try{localStorage.setItem(key,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});el.addEventListener('change',()=>{try{localStorage.setItem(key,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
