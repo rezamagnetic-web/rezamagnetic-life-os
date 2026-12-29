@@ -103,7 +103,24 @@ footer{text-align:center;color:#78918a;font-size:11px;margin-top:24px}
 <input type="text" placeholder="پاداش این هفته من...">
 </section>
 
-<footer>REZAMAGNETIC LIFE OS · اطلاعات این داشبورد در حافظه مرورگر همین دستگاه ذخیره می‌شود.</footer>
+
+<h2>ارزیابی روزانه</h2>
+<section class="card" id="daily-score-os">
+<p class="muted">هر معیار از ۲۵ امتیاز؛ ثبت هر روز در آرشیو همین دستگاه نگهداری می‌شود.</p>
+<div class="grid">
+<div><label>فعالیت بدنی / ۲۵</label><input id="score-activity" type="number" min="0" max="25" inputmode="numeric" placeholder="۰ تا ۲۵"></div>
+<div><label>مهم‌ترین کار / ۲۵</label><input id="score-priority" type="number" min="0" max="25" inputmode="numeric" placeholder="۰ تا ۲۵"></div>
+<div><label>نظم و زمان / ۲۵</label><input id="score-time" type="number" min="0" max="25" inputmode="numeric" placeholder="۰ تا ۲۵"></div>
+<div><label>حال خوب و انرژی / ۲۵</label><input id="score-energy" type="number" min="0" max="25" inputmode="numeric" placeholder="۰ تا ۲۵"></div>
+</div>
+<p>یادداشت روز</p><textarea id="score-note" placeholder="دستاوردها و نکته‌های امروز..."></textarea>
+<p>یک پیشنهاد کوچک برای فردا</p><input id="score-next" type="text" placeholder="قدم بعدی...">
+<button type="button" id="save-score">ثبت ارزیابی امروز</button>
+<p id="score-status" class="muted" aria-live="polite"></p>
+<h3>آرشیو ارزیابی‌ها</h3><div id="score-archive" class="muted">هنوز رکوردی ثبت نشده است.</div>
+<button type="button" id="backup-life-os">دریافت نسخه پشتیبان اطلاعات</button>
+</section>
+\n<footer>REZAMAGNETIC LIFE OS · اطلاعات این داشبورد در حافظه مرورگر همین دستگاه ذخیره می‌شود.</footer>
 </main>
 <script>
 document.getElementById('today').textContent = new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
@@ -112,5 +129,48 @@ fields.forEach((el,i)=>{const key='rezamagnetic-life-os-'+i;try{const saved=loca
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
-</script>
+
+\n// Daily score archive, date-scoped checklist, and local backup.
+(function(){
+ const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+ // Checkboxes reset by date while retaining each day's state.
+ document.querySelectorAll('input[type="checkbox"]').forEach((el,i)=>{
+   const key='rezamagnetic-life-os-check-'+todayKey()+'-'+i;
+   try{const saved=localStorage.getItem(key);if(saved!==null)el.checked=saved==='true';}catch(e){}
+   el.addEventListener('change',()=>{try{localStorage.setItem(key,String(el.checked));}catch(e){}});
+ });
+ const storageKey='rezamagnetic-life-os-score-archive-v1';
+ const seed={date:'2026-12-29',activity:22,priority:15,time:13,energy:20,total:70,note:'۳۰ دقیقه فعالیت بدنی؛ با وجود ترس ناشی از ضررهای قبلی معامله انجام شد و سود کمی به دست آمد. نظم و مدیریت زمان ضعیف بود؛ حال خوب و انرژی عالی بود.',next:'فردا پیش از معامله ۵ دقیقه برای تعیین ورود، حد ضرر و هدف خروج وقت بگذار.'};
+ let records={};
+ try{records=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(e){records={};}
+ if(!records[seed.date]) records[seed.date]=seed;
+ const $=id=>document.getElementById(id);
+ function render(){
+   const host=$('score-archive'); if(!host)return;
+   const rows=Object.values(records).sort((a,b)=>b.date.localeCompare(a.date));
+   host.innerHTML=rows.length?rows.map(r=>'<div class="item"><span><strong>'+r.date+'</strong> — '+r.total+'/100<br><span class="muted">فعالیت '+r.activity+' · اولویت '+r.priority+' · نظم '+r.time+' · انرژی '+r.energy+'</span></span></div>').join(''):'هنوز رکوردی ثبت نشده است.';
+ }
+ const date=todayKey();
+ const existing=records[date];
+ if(existing){['activity','priority','time','energy','note','next'].forEach(k=>{const el=$('score-'+k);if(el)el.value=existing[k]??'';});}
+ $('save-score').addEventListener('click',()=>{
+   const vals=['activity','priority','time','energy'].map(k=>Number($('score-'+k).value));
+   if(vals.some((v,i)=>$('score-'+['activity','priority','time','energy'][i]).value===''||!Number.isInteger(v)||v<0||v>25)){
+     $('score-status').textContent='برای هر چهار معیار عددی بین ۰ تا ۲۵ وارد کن.';return;
+   }
+   const [activity,priority,time,energy]=vals;
+   records[date]={date,activity,priority,time,energy,total:activity+priority+time+energy,note:$('score-note').value,next:$('score-next').value};
+   try{localStorage.setItem(storageKey,JSON.stringify(records));$('score-status').textContent='ارزیابی امروز ثبت شد.';render();}
+   catch(e){$('score-status').textContent='ذخیره‌سازی در این مرورگر ممکن نشد.';}
+ });
+ $('backup-life-os').addEventListener('click',()=>{
+   const data={exportedAt:new Date().toISOString(),scores:records,localStorage:{}}; 
+   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rezamagnetic-life-os-'))data.localStorage[k]=localStorage.getItem(k);} 
+     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rezamagnetic-life-os-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   }catch(e){$('score-status').textContent='ساخت نسخه پشتیبان ممکن نشد.';}
+ });
+ render();
+})();
+\n</script>
 </body></html>
