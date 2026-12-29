@@ -130,7 +130,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 
-\n// Daily score archive, date-scoped checklist, and local backup.
+
+// Daily score archive, date-scoped checklist, and local backup.
 (function(){
  const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
  // Checkboxes reset by date while retaining each day's state.
@@ -172,5 +173,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
  });
  render();
 })();
-\n</script>
+
+</script>
 </body></html>
