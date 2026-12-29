@@ -125,7 +125,7 @@ footer{text-align:center;color:#78918a;font-size:11px;margin-top:24px}
 <script>
 document.getElementById('today').textContent = new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
 const fields=[...document.querySelectorAll('input[type=text],textarea,input[type=checkbox]')];
-fields.forEach((el,i)=>{const key='rezamagnetic-life-os-'+i;try{const saved=localStorage.getItem(key);if(saved!==null){if(el.type==='checkbox')el.checked=saved==='true';else el.value=saved;}}catch(e){}el.addEventListener('input',()=>{try{localStorage.setItem(key,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});el.addEventListener('change',()=>{try{localStorage.setItem(key,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});});
+fields.forEach((el,i)=>{const d=new Date();const day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const key=el.type==='checkbox'?'rezamagnetic-life-os-check-'+day+'-'+i:'rezamagnetic-life-os-'+i;try{const saved=localStorage.getItem(key);if(saved!==null){if(el.type==='checkbox')el.checked=saved==='true';else el.value=saved;}}catch(e){}el.addEventListener('input',()=>{try{localStorage.setItem(key,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});el.addEventListener('change',()=>{try{localStorage.setItem(key,el.type==='checkbox'?String(el.checked):el.value)}catch(e){}});});
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
